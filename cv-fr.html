@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nina Leal de Sousa · Product Designer IA · CV</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Onest and Rubik Spray Paint come from Google Fonts. DM Mono stands in for "ES Klarheit Kurrent Mono", which is a trial font in the Figma file. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Onest:wght@200;300;400;700&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+<style>
+  /* 1 --u = 1 px of the 698 px wide Figma frame, scaled to an A4 page */
+  :root {
+    --u: calc(210mm / 698);
+    --bg: #e4efef;
+    --ink: #252525;
+    --muted: #698883;
+    --font-mono: "DM Mono", "ES Klarheit Kurrent Mono", ui-monospace, monospace;
+    --font-body: "Onest", system-ui, sans-serif;
+    --font-title: "Rubik Spray Paint", "Onest", sans-serif;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #d9dede; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--bg);
+    color: #000;
+    font-family: var(--font-body);
+  }
+  @media screen { .page { margin: 24px auto; box-shadow: 0 2px 24px rgba(0,0,0,.08); } }
+  @media print { html, body { background: none; } }
+
+  /* Decorative shape: export the "Vector" layer from Figma as SVG into assets/bg-shape.svg */
+  .bg-shape {
+    position: absolute;
+    left: calc(var(--u) * -253);
+    top: calc(var(--u) * 268);
+    width: calc(var(--u) * 916);
+    height: calc(var(--u) * 734.5);
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .bg-shape img {
+    flex: none;
+    width: calc(var(--u) * 545.4);
+    height: calc(var(--u) * 802.2);
+    transform: rotate(75deg);
+  }
+
+  .content {
+    position: relative;
+    margin-left: calc(var(--u) * 32);
+    padding-top: calc(var(--u) * 29);
+    width: calc(var(--u) * 634);
+    display: flex; flex-direction: column;
+    gap: calc(var(--u) * 22);
+  }
+
+  /* Header */
+  .header { display: flex; align-items: center; gap: calc(var(--u) * 15); }
+  .name {
+    width: calc(var(--u) * 208);
+    flex: none;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: calc(var(--u) * 31);
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .intro { width: calc(var(--u) * 409); display: flex; flex-direction: column; gap: calc(var(--u) * 9); }
+  .role {
+    font-family: var(--font-title);
+    font-size: calc(var(--u) * 20);
+    line-height: calc(var(--u) * 32);
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .profile { font-size: calc(var(--u) * 10); line-height: 1.3; font-weight: 300; }
+  .profile strong { font-weight: 700; }
+  .contact { display: flex; gap: calc(var(--u) * 36); font-size: calc(var(--u) * 10); font-weight: 200; letter-spacing: -0.02em; }
+  .contact a { color: inherit; text-decoration: none; }
+
+  /* Dashed separators */
+  .rule { border: 0; border-top: calc(var(--u) * 1) dashed var(--ink); width: 100%; }
+
+  /* Section titles */
+  h2 {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: calc(var(--u) * 13);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .experience { display: flex; flex-direction: column; gap: calc(var(--u) * 16); }
+  .experience > h2 { transform: rotate(-0.58deg); transform-origin: left center; }
+  .jobs { display: flex; flex-direction: column; gap: calc(var(--u) * 13); }
+  .job { display: flex; flex-direction: column; gap: calc(var(--u) * 5); }
+  .job-head { display: flex; align-items: baseline; gap: calc(var(--u) * 6); }
+  .job h3 {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: calc(var(--u) * 10);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .job-context {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: calc(var(--u) * 8);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .job-sep { width: calc(var(--u) * 4); height: calc(var(--u) * 5); background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); align-self: center; flex: none; }
+  .job ul { font-size: calc(var(--u) * 9.75) !important; }
+  .job li { margin-left: calc(var(--u) * 14.625) !important; }
+
+  ul { list-style: disc; }
+  .job ul, .block ul {
+    font-size: calc(var(--u) * 9.5);
+    letter-spacing: -0.02em;
+    line-height: 1.5;
+  }
+  .job li, .block li { margin-left: calc(var(--u) * 14.25); }
+  .block { display: flex; flex-direction: column; gap: calc(var(--u) * 8); }
+  .block li { line-height: 1.52; margin-bottom: calc(var(--u) * 2); }
+  .block li:last-child { margin-bottom: 0; }
+  .block strong { font-weight: 700; }
+
+  /* Photo: export "image 46" from Figma into assets/photo.png */
+  .photo {
+    position: absolute;
+    left: calc(var(--u) * 575);
+    top: calc(var(--u) * 801);
+    width: calc(var(--u) * 101);
+    height: calc(var(--u) * 100);
+    border-radius: 999px 999px 0 999px;
+    overflow: hidden;
+  }
+  .photo img { width: 100%; height: 100.88%; margin-top: -0.88%; object-fit: cover; display: block; }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="bg-shape" aria-hidden="true"><img src="assets/bg-shape.svg" alt=""></div>
+
+  <div class="content">
+    <header class="header">
+      <h1 class="name">Nina Leal de Sousa</h1>
+      <div class="intro">
+        <div>
+          <p class="role">Product Designer IA</p>
+          <p class="profile"><strong>Moins d’écrans, de meilleures décisions.</strong> Product designer senior, 7 ans sur des produits SaaS, grand public et du secteur public. Je décide quoi construire, je le prototype avec l’IA et je mesure ce qui se passe. L’IA me fait gagner du temps, je le passe avec les utilisateurs. Top 10 % sur Malt</p>
+        </div>
+        <p class="contact">
+          <span>Barcelone</span>
+          <a href="https://www.linkedin.com/in/ninalealdesousa/">linkedin.com/in/ninalealdesousa</a>
+          <a href="mailto:ninalealdesousa@gmail.com">ninalealdesousa@gmail.com</a>
+        </p>
+      </div>
+    </header>
+
+    <hr class="rule">
+
+    <section class="experience">
+      <h2>Expériences clés</h2>
+      <div class="jobs">
+
+        <article class="job">
+          <div class="job-head"><h3>Quitoque</h3><span class="job-context">E-commerce alimentaire par abonnement</span><span class="job-sep" aria-hidden="true"></span><span class="job-context">2025–2026</span></div>
+          <ul>
+            <li>Rôle produit en plus du design : cadrage des problèmes, priorisation du backlog avec la PM, indicateurs de succès définis avant de construire</li>
+            <li>Conception du retrait d’ingrédients : prototypé directement dans Lovable, testé avec des utilisateurs, photos d’ingrédients générées par IA (prompt créé)</li>
+            <li>Création d’un Skill Claude à partir du design system Quitoque, partagé à l’équipe : des prototypes fidèles à la marque dès le premier essai, Figma gardé comme historique</li>
+            <li>Conception d’un coach nutrition IA, testé avec des utilisateurs sur Maze</li>
+            <li>Optimisation du tunnel d’achat et de l’upsell : panier moyen +5 %, suivi dans Heap et Google Analytics</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head"><h3>J’agis</h3><span class="job-context">Ministère de la Transition écologique</span><span class="job-sep" aria-hidden="true"></span><span class="job-context">2024–2025</span></div>
+          <ul>
+            <li>Arrivée avant le lancement, pilotage de la discovery de bout en bout : benchmark des applications existantes et analyse de la façon dont les citoyens engagés changent leurs habitudes</li>
+            <li>Ateliers de co-conception sur le terrain avec de vrais utilisateurs et des villes partenaires, concepts et wireframes testés en direct</li>
+            <li>Conception de parcours personnalisés et de gamification pour aider chaque citoyen à agir pour la transition écologique</li>
+            <li>Suivi de la stickiness (+16 %) et d’autres indicateurs dans Metabase, Matomo et Hotjar. Chaque fonctionnalité testée en continu avec des protocoles qualitatifs structurés</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head"><h3>Service national universel</h3><span class="job-context">Programme national de l’État</span><span class="job-sep" aria-hidden="true"></span><span class="job-context">2023–2024</span></div>
+          <ul>
+            <li>Simplification des parcours d’inscription des volontaires. Résultat : inscriptions +18 %. Déploiement national (plus de 200 000 volontaires)</li>
+            <li>Conception d’outils back-office et de tableaux de bord multi-profils pour les équipes du ministère. Temps de traitement amélioré de 23 %</li>
+            <li>Mise en conformité accessibilité (RGAA) avec le Système de design de l’État (DSFR)</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head"><h3>Happypal</h3><span class="job-context">Plateforme SaaS RH</span><span class="job-sep" aria-hidden="true"></span><span class="job-context">2022</span></div>
+          <ul>
+            <li>Pilotage de la refonte complète de la plateforme avec l’équipe produit, de la recherche au prototypage, pour accompagner de nouvelles offres et des fonctionnalités toujours plus nombreuses</li>
+            <li>Refonte de l’expérience web et mobile, dont le tunnel d’achat et les parcours métier</li>
+            <li>Amélioration de la conversion et de l’adoption d’un produit à fort trafic (plus de 500 000 bénéficiaires)</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="block">
+      <h2>Compétences</h2>
+      <ul>
+        <li><strong>IA et prototypage :</strong> Claude, (Code, Skills), MCP, Lovable, Figma Make, génération d’images par IA, prompt design, design human-in-the-loop, patterns UX de l’IA, evals de LLM</li>
+        <li><strong>Produit :</strong> product discovery, cadrage des problèmes, priorisation, gestion du backlog, roadmap, indicateurs de succès, OKR, ateliers</li>
+        <li><strong>Mesure et analytics :</strong> plans de tracking, définition des KPI, analyse de funnel, A/B testing, analyse de rétention et de cohortes, dashboards. Outils : GA4, Hotjar, Metabase...</li>
+        <li><strong>Design et delivery :</strong> design systems, design tokens, Storybook, design-to-code, GitHub, pull requests, Figma, recherche utilisateur, tests d’utilisabilité, accessibilité (WCAG, RGAA)</li>
+        <li><strong>Méthodes de travail :</strong> agile, squads pluridisciplinaires, remote-first, documentation asynchrone</li>
+      </ul>
+    </section>
+
+    <hr class="rule">
+
+    <section class="block">
+      <h2>Formation et langues</h2>
+      <ul>
+        <li><strong>Formation :</strong> Licence de Lettres modernes, spécialisation psychologie et éthique</li>
+        <li><strong>Certifications :</strong> UX Design, OpenClassrooms</li>
+        <li><strong>Langues :</strong> français (langue maternelle), anglais (professionnel), espagnol (professionnel)</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="photo"><img src="assets/photo.png" alt="Portrait de Nina Leal de Sousa"></div>
+</main>
+</body>
+</html>
