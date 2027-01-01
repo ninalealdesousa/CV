@@ -9,7 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Onest:wght@200;300;400;700&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
 <style>
-  /* 1 --u = 1 px of the 698 px wide Figma frame, scaled to an A4 page */
+  /* 1 --u = 1 px of the 698 px wide Figma frame, scaled to an A4 page.
+     A4 is taller than the Figma frame (987 vs 923 px): content is spread over the full page,
+     and the photo and background shape are anchored to the bottom, as in Figma. */
   :root {
     --u: calc(210mm / 698);
     --bg: #e4efef;
@@ -40,26 +42,22 @@
   /* Decorative shape: export the "Vector" layer from Figma as SVG into assets/bg-shape.svg */
   .bg-shape {
     position: absolute;
-    left: calc(var(--u) * -253);
-    top: calc(var(--u) * 268);
-    width: calc(var(--u) * 916);
-    height: calc(var(--u) * 734.5);
-    display: flex; align-items: center; justify-content: center;
+    left: 0;
+    bottom: 0;
+    width: calc(var(--u) * 609);
+    height: calc(var(--u) * 551);
     pointer-events: none;
   }
-  .bg-shape img {
-    flex: none;
-    width: calc(var(--u) * 545.4);
-    height: calc(var(--u) * 802.2);
-    transform: rotate(75deg);
-  }
+  .bg-shape img { display: block; width: 100%; height: 100%; }
 
   .content {
     position: relative;
     margin-left: calc(var(--u) * 32);
     padding-top: calc(var(--u) * 29);
     width: calc(var(--u) * 634);
+    height: calc(297mm - var(--u) * 47.4);
     display: flex; flex-direction: column;
+    justify-content: space-between;
     gap: calc(var(--u) * 22);
   }
 
@@ -141,15 +139,13 @@
   /* Photo: export "image 46" from Figma into assets/photo.png */
   .photo {
     position: absolute;
-    right: calc(var(--u) * -10);
-    top: 50%;
-    transform: translateY(-50%);
+    right: calc(var(--u) * 22);
+    bottom: calc(var(--u) * 22);
     width: calc(var(--u) * 101);
     height: calc(var(--u) * 100);
     border-radius: 999px 999px 0 999px;
     overflow: hidden;
   }
-  .block-edu { position: relative; }
   .photo img { width: 100%; height: 100.88%; margin-top: -0.88%; object-fit: cover; display: block; }
 </style>
 </head>
@@ -236,8 +232,7 @@
 
     <hr class="rule">
 
-    <section class="block block-edu">
-      <div class="photo"><img src="assets/photo.png" alt="Portrait de Nina Leal de Sousa"></div>
+    <section class="block">
       <h2>Formation et langues</h2>
       <ul>
         <li><strong>Formation :</strong> Licence de Lettres modernes, spécialisation psychologie et éthique</li>
@@ -247,6 +242,7 @@
     </section>
   </div>
 
+  <div class="photo"><img src="assets/photo.png" alt="Portrait de Nina Leal de Sousa"></div>
 </main>
 </body>
 </html>
